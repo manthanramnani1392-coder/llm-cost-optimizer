@@ -37,3 +37,10 @@ All prices are US dollars per 1M tokens, Standard tier, requests under 272K inpu
 - Off-peak rates are half of peak (peak hours 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri, excluding Chinese public holidays) - same URL - checked 2026-12-19
 - DeepSeek has no batch API. The 50% batch discount in the engine models running delay-tolerant traffic during off-peak hours (assumption).
 - DeepSeek currently sells only two models, so it has no separate "smallest" tier.
+
+## Open-weight models hosted on Groq (GroqCloud)
+- GPT-OSS 120B: input $0.15 / output $0.60 - https://console.groq.com/docs/models - checked 2026-12-19
+- GPT-OSS 20B: input $0.075 / output $0.30 - same URL - checked 2026-12-19
+- Batch: 50% off synchronous pricing - https://console.groq.com/docs/batch - checked 2026-12-19
+- Prompt caching: not modelled for these models. Only third-party sources state a 50% discount, so cached input is treated as unavailable until verified on Groq's prompt caching docs.
+- Groq's Llama models list "Contact Sales" instead of a price, so they are not included. Only two sizes are listed, so there is no separate mid-tier.

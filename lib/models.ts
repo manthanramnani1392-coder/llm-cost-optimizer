@@ -159,4 +159,27 @@ export const MODELS: ModelPricing[] = [
     sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing",
     checkedOn: "2026-12-19",
   },
+    // Open-weight models hosted on Groq
+  {
+    id: "groq-gpt-oss-120b",
+    provider: "open-weight",
+    name: "GPT-OSS 120B (Groq)",
+    inputPerMTok: 0.15,
+    outputPerMTok: 0.6,
+    cachedInputPerMTok: null,
+    batchDiscount: 0.5,
+    sourceUrl: "https://console.groq.com/docs/models",
+    checkedOn: "2026-12-19",
+  },
+  {
+    id: "groq-gpt-oss-20b",
+    provider: "open-weight",
+    name: "GPT-OSS 20B (Groq)",
+    inputPerMTok: 0.075,
+    outputPerMTok: 0.3,
+    cachedInputPerMTok: null,
+    batchDiscount: 0.5,
+    sourceUrl: "https://console.groq.com/docs/models",
+    checkedOn: "2026-12-19",
+  },
 ];
