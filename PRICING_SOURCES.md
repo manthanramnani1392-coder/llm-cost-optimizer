@@ -22,3 +22,10 @@ All prices are US dollars per 1M tokens, Standard tier, requests under 272K inpu
 - Gemini 3.5 Flash-Lite: input $0.30 / output $2.50 - same URL - checked 2026-12-19
 - Context caching (cached input read): Carbon $0.20, Helium $0.075, 3.5 Flash-Lite $0.03 - same URL - checked 2026-12-19. Cache storage fees are not modelled.
 - Batch: 50% off Standard input and output for all three - same URL - checked 2026-12-19
+
+## Mistral (API, Standard, global endpoint)
+- Mistral Large 4: input $0.70 / output $2.10 - https://docs.mistral.ai/inference/pricing - checked 2026-12-19
+- Mistral Small 4: input $0.15 / output $0.60 - same URL - checked 2026-12-19
+- Ministral 3 (3B): input $0.10 / output $0.10 - same URL - checked 2026-12-19
+- Cached input read: Large 4 $0.07; Small 4 and Ministral 3 (3B) have no cached price listed - same URL - checked 2026-12-19
+- Batch: assumed 50% off Standard. Mistral's FAQ is quoted as saying batch reduces the price by 50% (via https://www.withorb.com/pricing-atlas/mistral); to be re-verified on the official page's Batch toggle.
