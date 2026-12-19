@@ -1,6 +1,13 @@
 ## Day 1 — 2026-12-18
-**Hours worked:** [your number, e.g. 3]
-**Shipped today:** Set up the project: installed Node.js and Git, created the GitHub repo, scaffolded a Next.js + TypeScript + Tailwind app, and deployed it to Vercel.
-**Learned:** [one thing, e.g. how Git commit and push work]
-**Stuck on:** [one thing, e.g. the GitHub sign-in during the first push]
-**Tomorrow:** Start the cost engine and collect official model prices.
+**Hours worked:** 3
+**Shipped today:** Set up the whole project from zero: installed Node.js, Git and VS Code, created the GitHub repository, scaffolded a Next.js + TypeScript + Tailwind app, replaced the starter page with the app title, and deployed it to Vercel so there is a live URL. Made my first five commits with clear messages and added this build log.
+**Learned:** How the terminal, Git and GitHub fit together: clone a repo, make a change, then add, commit and push it. Also learned that Vercel redeploys the live site automatically on every push, and that new files land in whichever folder is selected in VS Code.
+**Stuck on:** The first git push waited for browser sign-in and looked frozen until I approved it on GitHub. My Desktop folder path did not exist, so I used a projects folder instead. I also put BUILD_LOG.md inside the app folder by mistake and had to move it to the repo root.
+**Tomorrow:** Collect official prices for 16 models and build the cost engine, with tests.
+
+## Day 2 — 2026-12-19
+**Hours worked:** 5
+**Shipped today:** Collected official prices for 16 models across OpenAI, Anthropic, Google, Mistral, DeepSeek and Groq, each with a source link and check date in PRICING_SOURCES.md. Built the cost engine in TypeScript with five savings levers applied in a fixed order (downgrade, routing, batch, caching, committed capacity) so savings are not double-counted. Wrote 9 tests with Vitest, including one that proves caching is calculated on the final model and not the replaced one. Set up GitHub Actions CI to run lint, type-check and tests on every push, and got it green.
+**Learned:** The order of the savings levers changes the answer. If caching is worked out on the old model before it is replaced, the saving is overstated (about $3,800 instead of $1,900 in my test case). I also learned that CI runs on a clean computer, so it catches problems that my own computer hides.
+**Stuck on:** CI failed with "Cannot find name 'LayoutProps'" because Next.js generates that type on my machine but not on GitHub's. I fixed it by typing the layout props myself. I also created several files in the wrong folder (app/ and lib/ instead of the repo root) and had to move them. Some prices were hard to find because search results disagreed, so I used each provider's official page, and where a price was not published (for example Groq caching) I left it out instead of guessing.
+**Tomorrow:** Build the workload form and the results page, then message people for the three customer conversations.
