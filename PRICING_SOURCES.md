@@ -15,3 +15,10 @@ All prices are US dollars per 1M tokens, Standard tier, requests under 272K inpu
 - Claude Haiku 5.5 (prompts up to 100K tokens): input $0.10 / output $0.50 — same URL — checked 2026-12-19
 - Prompt caching, cache hit (read): Fable 5.2 $0.20, Sonnet 5.5 $0.10, Haiku 5.5 $0.01 per 1M tokens — same URL — checked 2026-12-19
 - Batch API: 50% off input and output — same URL — checked 2026-12-19
+
+## Google (Gemini API, paid tier, Standard)
+- Gemini Carbon: input $4.00 / output $20.00 - https://ai.google.dev/gemini-api/docs/pricing - checked 2026-12-19
+- Gemini Helium: input $1.50 / output $7.50 - same URL - checked 2026-12-19
+- Gemini 3.5 Flash-Lite: input $0.30 / output $2.50 - same URL - checked 2026-12-19
+- Context caching (cached input read): Carbon $0.20, Helium $0.075, 3.5 Flash-Lite $0.03 - same URL - checked 2026-12-19. Cache storage fees are not modelled.
+- Batch: 50% off Standard input and output for all three - same URL - checked 2026-12-19
