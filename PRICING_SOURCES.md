@@ -29,3 +29,11 @@ All prices are US dollars per 1M tokens, Standard tier, requests under 272K inpu
 - Ministral 3 (3B): input $0.10 / output $0.10 - same URL - checked 2026-12-19
 - Cached input read: Large 4 $0.07; Small 4 and Ministral 3 (3B) have no cached price listed - same URL - checked 2026-12-19
 - Batch: assumed 50% off Standard. Mistral's FAQ is quoted as saying batch reduces the price by 50% (via https://www.withorb.com/pricing-atlas/mistral); to be re-verified on the official page's Batch toggle.
+
+## DeepSeek (API, peak-hour rates)
+- DeepSeek V4 Pro: input (cache miss) $1.32 / output $3.96 - https://api-docs.deepseek.com/quick_start/pricing - checked 2026-12-19
+- DeepSeek Flash: input (cache miss) $0.30 / output $1.20 - same URL - checked 2026-12-19
+- Cache hit (read): V4 Pro $0.044, Flash $0.006 - same URL - checked 2026-12-19
+- Off-peak rates are half of peak (peak hours 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri, excluding Chinese public holidays) - same URL - checked 2026-12-19
+- DeepSeek has no batch API. The 50% batch discount in the engine models running delay-tolerant traffic during off-peak hours (assumption).
+- DeepSeek currently sells only two models, so it has no separate "smallest" tier.
