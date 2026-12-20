@@ -1,10 +1,14 @@
+import Calculator from "../components/Calculator";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white p-8 text-center">
-      <h1 className="text-4xl font-bold text-black">LLM Cost Optimizer</h1>
-      <p className="text-lg text-zinc-600">
-        Find out how much you can save on your AI bill.
+    <main className="mx-auto w-full max-w-5xl p-6 sm:p-10">
+      <h1 className="text-4xl font-bold">LLM Cost Optimizer</h1>
+      <p className="mt-2 text-lg">
+        Find out how much you can save on your AI bill. Enter your workload and see the
+        savings.
       </p>
+      <Calculator />
     </main>
   );
 }
