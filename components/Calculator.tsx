@@ -4,6 +4,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { MODELS } from "../lib/models";
 import { analyseWorkload, getModel } from "../lib/engine";
 import type { QualityNeed, TaskType, WorkloadLine } from "../lib/types";
+import LeverChart from "./LeverChart";
 
 const STORAGE_KEY = "llm-cost-optimizer:workload:v1";
 
@@ -332,6 +333,7 @@ export default function Calculator() {
           </p>
         )}
 
+        <LeverChart byLever={result.byLever} />        
         <ul className="grid gap-3">
           {result.lines.map((line, index) => {
             const recommended = getModel(line.recommendedModelId);
