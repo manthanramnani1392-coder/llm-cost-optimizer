@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMMITTED_DISCOUNT, analyseLine, getModel } from "./engine";
+import { COMMITTED_DISCOUNT, analyseLine, getModel, topOptions } from "./engine";
 import { MODEL_TIER } from "./tiers";
 import type { WorkloadLine } from "./types";
 
@@ -100,4 +100,10 @@ describe("cost engine", () => {
   it("throws a clear error for an unknown model", () => {
     expect(() => getModel("not-a-real-model")).toThrow("Unknown model");
   });
-});
+  it("lists up to three options, cheapest first, all meeting the quality need", () => {
+    const options = topOptions({ ...base, quality: "frontier" });
+    expect(options.length).toBeLessThanOrEqual(3);
+    expect(options.every((o) => o.tier === 1)).toBe(true);
+    const costs = options.map((o) => o.monthlyCost);
+    expect(costs).toEqual([...costs].sort((a, b) => a - b));
+  });});

@@ -1,6 +1,6 @@
 import { MODELS } from "./models";
 import { EASY_SHARE, MODEL_TIER, maxTierFor } from "./tiers";
-import type { ModelPricing, WorkloadLine } from "./types";
+import type { ModelPricing, QualityTier, WorkloadLine } from "./types";
 
 /** Meterline's assumed flat discount on list price. */
 export const COMMITTED_DISCOUNT = 0.2;
@@ -184,4 +184,31 @@ export function analyseWorkload(lines: WorkloadLine[]): WorkloadResult {
       total: sum((r) => r.savings.total),
     },
   };
+}
+
+export interface ModelOption {
+  modelId: string;
+  monthlyCost: number;
+  tier: QualityTier;
+  tradeOff: string;
+}
+
+const TRADE_OFFS: Record<QualityTier, string> = {
+  1: "Frontier quality for the hardest work, at the highest price.",
+  2: "Strong all-rounder for most production work at a mid price.",
+  3: "Cheapest option, but may struggle on complex or subtle requests.",
+};
+
+/** The cheapest models that still meet the quality need, before other levers. */
+export function topOptions(line: WorkloadLine, count = 3): ModelOption[] {
+  const maxTier = maxTierFor(line.taskType, line.quality);
+  return MODELS.filter((m) => MODEL_TIER[m.id] <= maxTier)
+    .map((m) => ({
+      modelId: m.id,
+      monthlyCost: plainCost(line, m),
+      tier: MODEL_TIER[m.id],
+      tradeOff: TRADE_OFFS[MODEL_TIER[m.id]],
+    }))
+    .sort((a, b) => a.monthlyCost - b.monthlyCost)
+    .slice(0, count);
 }

@@ -2,7 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { MODELS } from "../lib/models";
-import { analyseWorkload, getModel } from "../lib/engine";
+import { analyseWorkload, getModel, topOptions } from "../lib/engine";
 import type { QualityNeed, TaskType, WorkloadLine } from "../lib/types";
 import LeverChart from "./LeverChart";
 
@@ -351,6 +351,16 @@ export default function Calculator() {
                   {money(line.costs.current)}/mo → {money(line.costs.afterCommitted)}/mo, saving{" "}
                   {money(line.savings.total)}/mo
                 </p>
+                                <ol className="mt-3 grid gap-2 text-sm">
+                  {topOptions(lines[index]).map((option, rank) => (
+                    <li key={option.modelId} className="rounded-md border border-zinc-300 p-2">
+                      <span className="font-medium">
+                        {rank + 1}. {getModel(option.modelId).name}
+                      </span>{" "}
+                      - {money(option.monthlyCost)}/mo, quality tier {option.tier}. {option.tradeOff}
+                    </li>
+                  ))}
+                </ol>
               </li>
             );
           })}
